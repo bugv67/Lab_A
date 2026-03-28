@@ -5,6 +5,10 @@ int debugMode = 1; // 1- on, 0 - off
 FILE *infile;
 FILE *outfile;
 
+char *encodingKey = "A";
+int encodSign = 1; // 1=add, 0=subtract
+int keyIndex = 0;  // what letter are we on
+
 // for later use
 int encode(int c)
 {
@@ -37,6 +41,16 @@ int main(int argc, char **argv)
         if (debugMode)
         {
             fprintf(stderr, "%s\n", argv[i]);
+        }
+        if (argv[i][0] == '+' && argv[i][1] == 'V')
+        {
+            encodSign = 1;
+            encodingKey = &argv[i][2]; // לוקחים את האותיות שאחרי ה-V
+        }
+        if (argv[i][0] == '-' && argv[i][1] == 'V')
+        {
+            encodSign = -1;
+            encodingKey = &argv[i][2];
         }
         if (argv[i][0] == '-' && argv[i][1] == 'D' && argv[i][2] == '\0')
         {
