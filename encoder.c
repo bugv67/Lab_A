@@ -1,17 +1,41 @@
 #include <stdio.h>
 
 unsigned char password[] = "my_password1";
-int debugMode = 1; // 1- on, 0 - off
+int debugMode = 1; // 1- on, -1 - off
 FILE *infile;
 FILE *outfile;
 
 char *encodingKey = "A";
-int encodSign = 1; // 1=add, 0=subtract
+int encodSign = 1; // 1=add, -1=subtract
 int keyIndex = 0;  // what letter are we on
 
-// for later use
+// part 2 - encoding
 int encode(int c)
 {
+    // z+2 => 25+2 = 27%26 = 1 = 'a'+1 = c
+    // a-2 => 0-2 = -2+26 = 24 = 'a'+24 = c
+    int shift = encodingKey[keyIndex] - 'A';
+    if (c >= 'a' && c <= 'z')
+    {
+        keyIndex++;
+        int new_ch = (c - 'a' + (encodSign * shift)) % 26; // how much to shift from a
+        if (new_ch < 0)
+            new_ch += 26;
+        c = new_ch + 'a';
+    }
+    else if (c >= 'A' && c <= 'Z')
+    {
+        keyIndex++;
+        int new_ch = (c - 'A' + (encodSign * shift)) % 26;
+        if (new_ch < 0)
+            new_ch += 26;
+        c = new_ch + 'A';
+    }
+
+    if (encodingKey[keyIndex] == '\0')
+    {
+        keyIndex = 0; // reset to the start of the key
+    }
     return c;
 }
 
@@ -30,6 +54,7 @@ int checkPassword(char *input) // 1 = true, 0 = false
     return 1;
 }
 
+// part 1 - main
 int main(int argc, char **argv)
 {
     infile = stdin;

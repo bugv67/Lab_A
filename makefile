@@ -8,4 +8,4 @@ encoder: encoder.c
 	gcc -m32 encoder.c -o encoder
 
 clean:
-	rm -f my_acho
+	rm -f encoder
