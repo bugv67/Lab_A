@@ -1,5 +1,8 @@
 all:
-	gcc -m32 -g -Wall hello.c -o hello
+	gcc -m32 my_acho.c -o my_acho
+	
+my_acho: my_acho.c
+	gcc -m32 my_acho.c -o my_acho
 
 clean:
-	rm -f hello
+	rm -f my_acho
