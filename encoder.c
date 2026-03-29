@@ -67,10 +67,10 @@ int main(int argc, char **argv)
         {
             fprintf(stderr, "%s\n", argv[i]);
         }
-        if (argv[i][0] == '+' && argv[i][1] == 'V')
+        if (argv[i][0] == '+' && argv[i][1] == 'V') // key
         {
             encodSign = 1;
-            encodingKey = &argv[i][2]; // לוקחים את האותיות שאחרי ה-V
+            encodingKey = &argv[i][2];
         }
         if (argv[i][0] == '-' && argv[i][1] == 'V')
         {
@@ -88,6 +88,24 @@ int main(int argc, char **argv)
                 debugMode = 1;
             }
         }
+        if (argv[i][0] == '-' && argv[i][1] == 'i') // -iinput.txt
+        {
+            infile = fopen(argv[i] + 2, "r");
+            if (infile == NULL) // אם פתיחת הקובץ נכשלה
+            {
+                fprintf(stderr, "Error: cannot open input file : %s\n", &argv[i][2]);
+                return 1;
+            }
+        }
+        if (argv[i][0] == '-' && argv[i][1] == 'o') // -ooutput.txt
+        {
+            outfile = fopen(argv[i] + 2, "w");
+            if (outfile == NULL)
+            {
+                fprintf(stderr, "Error: cannot open output file : %s\n", argv[i] + 2);
+                return 1;
+            }
+        }
     }
 
     // looping on terminal--ncoding
@@ -98,5 +116,9 @@ int main(int argc, char **argv)
         fputc(c, outfile);
     }
 
+    if (infile != stdin && infile != NULL)
+        fclose(infile);
+    if (outfile != stdout && outfile != NULL)
+        fclose(outfile);
     return 0;
 }
