@@ -91,7 +91,7 @@ int main(int argc, char **argv)
         if (argv[i][0] == '-' && argv[i][1] == 'i') // -iinput.txt
         {
             infile = fopen(argv[i] + 2, "r");
-            if (infile == NULL) // אם פתיחת הקובץ נכשלה
+            if (infile == NULL) // if opening the file faild
             {
                 fprintf(stderr, "Error: cannot open input file : %s\n", &argv[i][2]);
                 return 1;
@@ -116,7 +116,7 @@ int main(int argc, char **argv)
         fputc(c, outfile);
     }
 
-    if (infile != stdin && infile != NULL)
+    if (infile != stdin && infile != NULL) // we can only close a file and only if we havvee opened it
         fclose(infile);
     if (outfile != stdout && outfile != NULL)
         fclose(outfile);
